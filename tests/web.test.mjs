@@ -82,3 +82,10 @@ test('name matches rank above description matches', () => {
   const b = { name: 'Other', tags: [], desc: 'finds email', url: 'https://b.test' };
   assert.ok(scoreTool(indexTool(a), 'email') > scoreTool(indexTool(b), 'email'));
 });
+
+test('a tool in the matching category outranks a passing mention', () => {
+  const users = { id: 'username', da: 'Brugernavne', en: 'Usernames', keywords: [] };
+  const leak = { name: 'DeHashed', tags: ['brugernavn'], desc: 'Søgning på email, brugernavn, IP', url: 'https://d.test' };
+  const tool = { name: 'WhatsMyName', tags: ['brugernavn'], desc: 'Søger et brugernavn på flere sider', url: 'https://w.test' };
+  assert.ok(scoreTool(indexTool(tool, users), 'brugernavn') > scoreTool(indexTool(leak), 'brugernavn'));
+});

@@ -84,13 +84,12 @@ export function scoreTool(index, query) {
   if (!tokens.length) return 0;
   let total = 0;
   for (const token of tokens) {
-    let best = 0;
-    for (const [k, field] of Object.entries(index)) {
-      const s = scoreField(token, field) * WEIGHTS[k];
-      if (s > best) best = s;
-    }
+    // The best field decides; other matching fields add a little, so a tool
+    // whose category and description also match ranks above a passing mention.
+    const scores = Object.entries(index).map(([k, field]) => scoreField(token, field) * WEIGHTS[k]);
+    const best = Math.max(...scores);
     if (!best) return 0;
-    total += best;
+    total += best + 0.3 * (scores.reduce((a, b) => a + b, 0) - best);
   }
   return total;
 }
