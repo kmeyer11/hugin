@@ -1,0 +1,16 @@
+services:
+  hugin:
+    build: .
+    image: hugin:latest
+    container_name: hugin
+    ports:
+      - "${HUGIN_PORT:-8080}:8080"
+    volumes:
+      # Edit data/tools.yaml and reload the page; no rebuild needed.
+      - ./data:/usr/share/nginx/html/data:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
