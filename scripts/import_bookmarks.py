@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Add new bookmarks from the Safari folder "hugin" to data/tools.yaml.
 
-Subfolders map to categories by id or by Danish/English name. Bookmarks
-already in the file (same URL) are skipped. New entries get review: true.
+Subfolders map to categories by id or by Danish/English name. New entries
+get review: true. A bookmark already in the file is not added again, but if
+its entry has no category and the bookmark now sits in a category folder,
+the category is filled in. An existing category is never changed.
 Uses only the standard library.
 """
 
@@ -15,6 +17,7 @@ import re
 import shutil
 import sys
 import tempfile
+import unicodedata
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
@@ -140,16 +143,28 @@ def _unquote(value: str) -> str:
     return value
 
 
-def read_data(text: str) -> tuple[dict[str, str], set[str]]:
-    """Return {lookup name: category id} and the normalized URLs already present."""
-    lookup: dict[str, str] = {}
-    urls: set[str] = set()
+def folder_key(name: str) -> str:
+    # Safari may store "æ" decomposed; compare names in one form.
+    return unicodedata.normalize("NFC", name).strip().casefold()
+
+
+@dataclass
+class Data:
+    lookup: dict[str, str]  # folder_key(id, da or en name) -> category id
+    tools: dict[str, bool]  # normalized URL -> has a category
+
+
+def read_data(text: str) -> Data:
+    data = Data({}, {})
     section = None
     current_id = None
+    current_url = None
     for line in text.splitlines():
         if re.match(r"^\S", line) and not line.startswith("#"):
             section = line.split(":", 1)[0].strip()
             continue
+        if section == "tools" and re.match(r"^\s*-\s", line):
+            current_url = None
         m = re.match(r"^\s*(?:-\s+)?(\w+):\s*(.*)$", line)
         if not m:
             continue
@@ -157,12 +172,65 @@ def read_data(text: str) -> tuple[dict[str, str], set[str]]:
         if section == "categories":
             if key == "id":
                 current_id = value
-                lookup[value.casefold()] = value
+                data.lookup[folder_key(value)] = value
             elif key in ("da", "en") and current_id and value:
-                lookup[value.casefold()] = current_id
+                data.lookup[folder_key(value)] = current_id
         elif section == "tools" and key == "url" and value:
-            urls.add(norm_url(value))
-    return lookup, urls
+            current_url = norm_url(value)
+            data.tools.setdefault(current_url, False)
+        elif section == "tools" and key == "category" and value and current_url:
+            data.tools[current_url] = True
+    return data
+
+
+def set_category(text: str, url_key: str, category: str) -> str:
+    """Fill the empty category of the tool with this URL; leave others alone."""
+    lines = text.split("\n")
+    section = None
+    block: list[int] = []
+
+    def apply(block_lines: list[int]) -> bool:
+        url_i = cat_i = None
+        for i in block_lines:
+            m = re.match(r"^\s*(?:-\s+)?(\w+):\s*(.*)$", lines[i])
+            if not m:
+                continue
+            if m.group(1) == "url" and norm_url(_unquote(m.group(2))) == url_key:
+                url_i = i
+            elif m.group(1) == "category":
+                cat_i = i
+        if url_i is None:
+            return False
+        indent = re.match(r"^\s*(?:-\s+)?", lines[url_i]).end()
+        if cat_i is None:
+            lines.insert(url_i + 1, f"{' ' * indent}category: {category}")
+        elif not _unquote(lines[cat_i].split(":", 1)[1]):
+            lines[cat_i] = f"{lines[cat_i].split(':', 1)[0]}: {category}"
+        return True
+
+    for i, line in enumerate(lines):
+        if re.match(r"^\S", line) and not line.startswith("#"):
+            if section == "tools" and block and apply(block):
+                return "\n".join(lines)
+            section = line.split(":", 1)[0].strip()
+            block = []
+            continue
+        if section != "tools":
+            continue
+        if re.match(r"^\s*-\s", line):
+            if block and apply(block):
+                return "\n".join(lines)
+            block = [i]
+        elif block:
+            block.append(i)
+    if block:
+        apply(block)
+    return "\n".join(lines)
+
+
+def is_local(url: str) -> bool:
+    host = (urlsplit(url).hostname or "").lower()
+    return host in ("localhost", "127.0.0.1", "::1") or host.endswith(".local")
 
 
 def check_tools_last(text: str) -> None:
@@ -212,32 +280,38 @@ def to_yaml(b: Bookmark, category: str | None) -> str:
 
 
 def merge(text: str, bookmarks: list[Bookmark]) -> tuple[str, list[str], list[str]]:
-    """Return the new file text, lines describing what was added, and warnings."""
+    """Return the new file text, lines describing the changes, and warnings."""
     check_tools_last(text)
-    lookup, existing = read_data(text)
-    added: list[str] = []
+    data = read_data(text)
+    changes: list[str] = []
     warnings: list[str] = []
     chunks: list[str] = []
     for b in bookmarks:
+        if is_local(b.url):
+            continue  # local addresses are not tools
         if not b.url.startswith(("http://", "https://")):
             warnings.append(f"Springer over (ikke et weblink): {b.title} {b.url}")
             continue
-        key = norm_url(b.url)
-        if key in existing:
-            continue
-        existing.add(key)
         category = None
         if b.folder:
-            category = lookup.get(b.folder.strip().casefold())
+            category = data.lookup.get(folder_key(b.folder))
             if not category:
                 warnings.append(f'Ukendt kategori-mappe "{b.folder}" for {b.title}; lagt i Usorteret')
+        key = norm_url(b.url)
+        if key in data.tools:
+            if category and not data.tools[key]:
+                text = set_category(text, key, category)
+                data.tools[key] = True
+                changes.append(f"~ {split_title(b.title)[0]}  -> [{category}]")
+            continue
+        data.tools[key] = category is not None
         chunks.append(to_yaml(b, category))
-        added.append(f"+ {split_title(b.title)[0]}  [{category or 'usorteret'}]  {b.url}")
-    if not chunks:
-        return text, added, warnings
-    if not text.endswith("\n"):
-        text += "\n"
-    return text + "".join(chunks), added, warnings
+        changes.append(f"+ {split_title(b.title)[0]}  [{category or 'usorteret'}]  {b.url}")
+    if chunks:
+        if not text.endswith("\n"):
+            text += "\n"
+        text += "".join(chunks)
+    return text, changes, warnings
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -271,14 +345,18 @@ def main(argv: list[str] | None = None) -> int:
     for w in warnings:
         print(f"! {w}", file=sys.stderr)
     if not added:
-        print(f"Ingen nye bogmærker ({len(bookmarks)} fundet, alle findes allerede).")
+        print(f"Intet nyt ({len(bookmarks)} bogmærker fundet, alle findes allerede).")
         return 0
     print("\n".join(added))
+    n_new = sum(1 for line in added if line.startswith("+"))
+    summary = f"{n_new} nye, {len(added) - n_new} fik kategori"
     if args.dry_run:
-        print(f"\n{len(added)} nye (dry run, intet gemt).")
+        print(f"\n{summary} (dry run, intet gemt).")
         return 0
     args.data.write_text(new_text, encoding="utf-8")
-    print(f"\n{len(added)} nye tilføjet til {args.data}. Udfyld desc, opsec m.m. og fjern review: true.")
+    print(f"\n{summary}. Gemt i {args.data}.")
+    if n_new:
+        print("Udfyld desc, opsec m.m. og fjern review: true.")
     return 0
 
 

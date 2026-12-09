@@ -33,7 +33,9 @@ make test         # JS and Python tests
 make down
 ```
 
-- Subfolders of the Safari folder map to categories by id or name. Bookmarks without a subfolder go to Unsorted.
+- Subfolders of the Safari folder map to categories by id or name, e.g. `hugin/Email`. Create them in Safari's bookmark editor (Option-Command-B). Bookmarks without a subfolder go to Unsorted.
+- Safari writes bookmark changes to disk with a delay. If `make import` does not see a change, quit Safari with Command-Q first.
+- Moving an imported bookmark into a category subfolder fills in its category on the next import, if it has none. An existing category is never changed.
 - Imported tools get `review: true` and show a "new" badge until the line is removed.
 - `data/` is mounted read-only into the container. Edit `data/tools.yaml` and reload the page; no rebuild.
 - Changes under `public/` need `make up` to rebuild the image.

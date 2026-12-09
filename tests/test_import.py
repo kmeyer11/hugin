@@ -1,6 +1,7 @@
 import plistlib
 import sys
 import tempfile
+import unicodedata
 import unittest
 from pathlib import Path
 
@@ -91,6 +92,39 @@ class MergeTest(unittest.TestCase):
         twice, added, _ = ib.merge(once, bms)
         self.assertEqual(once, twice)
         self.assertEqual(added, [])
+
+    def test_fills_empty_category_only(self):
+        text = DATA + """  - name: "No cat"
+    url: "https://nocat.test/"
+    category:
+    type: web
+  - name: "Missing line"
+    url: "https://missing.test/"
+    type: web
+"""
+        bms = [
+            ib.Bookmark("No cat", "https://nocat.test", "Email"),
+            ib.Bookmark("Missing line", "https://missing.test/", "brugernavne"),
+            ib.Bookmark("Existing", "https://example.com/", "Brugernavne"),
+        ]
+        out, changes, _ = ib.merge(text, bms)
+        self.assertIn('  - name: "No cat"\n    url: "https://nocat.test/"\n    category: email\n', out)
+        self.assertIn('    url: "https://missing.test/"\n    category: username\n    type: web', out)
+        self.assertIn("    category: email\n  - name: \"No cat\"", out)  # Existing keeps email
+        self.assertEqual(len(changes), 2)
+        again, changes2, _ = ib.merge(out, bms)
+        self.assertEqual((again, changes2), (out, []))
+
+    def test_folder_names_match_decomposed_unicode(self):
+        text = DATA.replace("    da: Email\n", "    da: Domæne & netværk\n")
+        decomposed = unicodedata.normalize("NFD", "DOMÆNE & netværk")
+        _, changes, warnings = ib.merge(text, [ib.Bookmark("X", "https://x.test/", decomposed)])
+        self.assertEqual(warnings, [])
+        self.assertIn("[email]", changes[0])
+
+    def test_skips_local_addresses(self):
+        bms = [ib.Bookmark("Hugin", "http://localhost:8080/#/k/email", "Email")]
+        self.assertEqual(ib.merge(DATA, bms), (DATA, [], []))
 
     def test_requires_tools_last(self):
         with self.assertRaises(SystemExit):
