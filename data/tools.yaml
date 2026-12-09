@@ -79,3 +79,383 @@ tools:
     account:
     opsec:
     review: true
+  - name: "WhatsMyName"
+    url: "https://whatsmyname.app/"
+    category: username
+    type: web
+    desc: "Søger et brugernavn på flere hundrede sider ud fra et åbent, vedligeholdt datasæt."
+    desc_en: "Checks a username across hundreds of sites using an open, maintained dataset."
+    tags: ["brugernavn", "konti"]
+    cost: free
+    account: false
+    opsec: semi
+  - name: "Sherlock"
+    url: "https://github.com/sherlock-project/sherlock"
+    category: username
+    type: cli
+    desc: "Kommandolinjeværktøj der finder konti med et givent brugernavn på sociale netværk."
+    desc_en: "Command-line tool that finds accounts with a given username across social networks."
+    tags: ["brugernavn", "python"]
+    cost: free
+    account: false
+    opsec: semi
+  - name: "Maigret"
+    url: "https://github.com/soxoj/maigret"
+    category: username
+    type: cli
+    desc: "Bygger en profil ud fra et brugernavn, tjekker tusindvis af sider og laver rapport."
+    desc_en: "Builds a profile from a username, checks thousands of sites and writes a report."
+    tags: ["brugernavn", "profil", "rapport"]
+    cost: free
+    account: false
+    opsec: semi
+  - name: "Epieos"
+    url: "https://epieos.com/"
+    category: email
+    type: web
+    desc: "Slår en email eller et telefonnummer op og viser tilknyttede konti, bl.a. Google."
+    desc_en: "Looks up an email or phone number and shows linked accounts, including Google."
+    tags: ["google", "konti"]
+    cost: freemium
+    account: false
+    opsec: semi
+  - name: "holehe"
+    url: "https://github.com/megadose/holehe"
+    category: email
+    type: cli
+    desc: "Tjekker om en email er registreret på 120+ sider via deres glemt-kodeord- og tilmeldingsflows."
+    desc_en: "Checks whether an email is registered on 120+ sites via their password-reset and sign-up flows."
+    tags: ["registrering", "python"]
+    cost: free
+    account: false
+    opsec: semi
+  - name: "Hunter"
+    url: "https://hunter.io/"
+    category: email
+    type: web
+    desc: "Finder emailadresser og adressemønstre for et domæne eller en virksomhed."
+    desc_en: "Finds email addresses and address patterns for a domain or company."
+    tags: ["domæne", "virksomhed", "mønster"]
+    cost: freemium
+    account: true
+    opsec: passive
+  - name: "PhoneInfoga"
+    url: "https://github.com/sundowndev/phoneinfoga"
+    category: phone
+    type: cli
+    desc: "Samler oplysninger om et telefonnummer: land, operatør og spor i søgemaskiner."
+    desc_en: "Gathers information on a phone number: country, carrier and search-engine footprints."
+    tags: ["telefonnummer", "operatør"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "Truecaller"
+    url: "https://www.truecaller.com/"
+    category: phone
+    type: web
+    desc: "Viser hvilket navn et telefonnummer er registreret under i Truecallers database."
+    desc_en: "Shows the name a phone number is registered under in Truecaller's database."
+    tags: ["nummeropslag", "navn"]
+    cost: freemium
+    account: true
+    opsec: passive
+  - name: "Krak"
+    url: "https://www.krak.dk/"
+    category: phone
+    type: web
+    desc: "Dansk opslag af personer, adresser og telefonnumre, også omvendt nummeropslag."
+    desc_en: "Danish lookup of people, addresses and phone numbers, including reverse number search."
+    tags: ["danmark", "nummeropslag", "adresse", "person"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "Social Searcher"
+    url: "https://www.social-searcher.com/"
+    category: social
+    type: web
+    desc: "Søger efter omtaler og opslag på tværs af sociale medier."
+    desc_en: "Searches for mentions and posts across social media."
+    tags: ["søgning", "omtale"]
+    cost: freemium
+    account: false
+    opsec: passive
+  - name: "Instaloader"
+    url: "https://github.com/instaloader/instaloader"
+    category: social
+    type: cli
+    desc: "Henter profiler, opslag, stories og metadata fra Instagram."
+    desc_en: "Downloads profiles, posts, stories and metadata from Instagram."
+    tags: ["instagram", "download", "python"]
+    cost: free
+    account: false
+    opsec: semi
+  - name: "IDCrawl"
+    url: "https://www.idcrawl.com/"
+    category: people
+    type: web
+    desc: "Søger på et navn og samler offentlige profiler og billeder fra flere kilder."
+    desc_en: "Searches a name and collects public profiles and images from several sources."
+    tags: ["navn", "profiler"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "CVR"
+    url: "https://datacvr.virk.dk/"
+    category: companies
+    type: web
+    desc: "Det officielle danske virksomhedsregister: ejere, ledelse, adresser og historik."
+    desc_en: "The official Danish company register: owners, management, addresses and history."
+    tags: ["danmark", "cvr", "ejere", "ledelse"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "Proff"
+    url: "https://www.proff.dk/"
+    category: companies
+    type: web
+    desc: "Danske regnskabstal, nøglepersoner og roller på tværs af virksomheder."
+    desc_en: "Danish company financials, key people and roles across companies."
+    tags: ["danmark", "regnskab", "roller"]
+    cost: freemium
+    account: false
+    opsec: passive
+  - name: "OpenCorporates"
+    url: "https://opencorporates.com/"
+    category: companies
+    type: web
+    desc: "Søgbar samling af virksomhedsregistre fra over 140 lande."
+    desc_en: "Searchable collection of company registers from over 140 jurisdictions."
+    tags: ["international", "register"]
+    cost: freemium
+    account: false
+    opsec: passive
+  - name: "crt.sh"
+    url: "https://crt.sh/"
+    category: domain
+    type: web
+    desc: "Søger i certifikatlogs og afslører subdomæner for et domæne."
+    desc_en: "Searches certificate transparency logs and reveals subdomains of a domain."
+    tags: ["certifikat", "subdomæne", "tls"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "DNSDumpster"
+    url: "https://dnsdumpster.com/"
+    category: domain
+    type: web
+    desc: "Kortlægger DNS-records, subdomæner og hosts for et domæne."
+    desc_en: "Maps DNS records, subdomains and hosts for a domain."
+    tags: ["dns", "subdomæne", "kort"]
+    cost: freemium
+    account: false
+    opsec: passive
+  - name: "ICANN Lookup"
+    url: "https://lookup.icann.org/"
+    category: domain
+    type: web
+    desc: "Officielt whois/RDAP-opslag: registrar, datoer og eventuel registrant."
+    desc_en: "Official whois/RDAP lookup: registrar, dates and registrant where available."
+    tags: ["whois", "registrant"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "Shodan"
+    url: "https://www.shodan.io/"
+    category: domain
+    type: web
+    desc: "Søgemaskine over internetforbundne enheder og åbne porte, ud fra Shodans egne scanninger."
+    desc_en: "Search engine for internet-connected devices and open ports, from Shodan's own scans."
+    tags: ["ip", "porte", "enheder"]
+    cost: freemium
+    account: true
+    opsec: passive
+  - name: "urlscan.io"
+    url: "https://urlscan.io/"
+    category: domain
+    type: web
+    desc: "Besøger en side for dig og viser screenshot, forespørgsler og teknologier. Scanninger kan være offentlige."
+    desc_en: "Visits a page for you and shows a screenshot, requests and technologies. Scans can be public."
+    tags: ["website", "screenshot", "netværk"]
+    cost: freemium
+    account: false
+    opsec: semi
+  - name: "theHarvester"
+    url: "https://github.com/laramies/theHarvester"
+    category: domain
+    type: cli
+    desc: "Samler emails, subdomæner og navne for et domæne fra offentlige kilder."
+    desc_en: "Collects emails, subdomains and names for a domain from public sources."
+    tags: ["email", "subdomæne", "python"]
+    cost: free
+    account: false
+    opsec: semi
+  - name: "Nmap"
+    url: "https://nmap.org/"
+    category: domain
+    type: cli
+    desc: "Portscanner. Rammer målets systemer direkte og bliver logget."
+    desc_en: "Port scanner. Touches the target's systems directly and gets logged."
+    tags: ["portscanning", "ip", "netværk"]
+    cost: free
+    account: false
+    opsec: active
+  - name: "Google Lens"
+    url: "https://lens.google.com/"
+    category: images
+    type: web
+    desc: "Omvendt billedsøgning: find hvor et billede eller objekt optræder."
+    desc_en: "Reverse image search: find where an image or object appears."
+    tags: ["reverse image", "billedsøgning"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "Yandex Billeder"
+    url: "https://yandex.com/images/"
+    category: images
+    type: web
+    desc: "Omvendt billedsøgning, ofte stærk til ansigter og steder."
+    desc_en: "Reverse image search, often strong on faces and places."
+    tags: ["reverse image", "ansigter"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "TinEye"
+    url: "https://tineye.com/"
+    category: images
+    type: web
+    desc: "Omvendt billedsøgning der kan sortere efter ældste forekomst."
+    desc_en: "Reverse image search that can sort by oldest appearance."
+    tags: ["reverse image", "første forekomst"]
+    cost: freemium
+    account: false
+    opsec: passive
+  - name: "ExifTool"
+    url: "https://exiftool.org/"
+    category: images
+    type: cli
+    desc: "Læser og redigerer metadata i billeder og filer, fx GPS og kamera. Kører lokalt."
+    desc_en: "Reads and edits metadata in images and files, e.g. GPS and camera. Runs locally."
+    tags: ["exif", "metadata", "gps"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "Google Earth"
+    url: "https://earth.google.com/web/"
+    category: images
+    type: web
+    desc: "Satellitbilleder, 3D og historiske optagelser til at bekræfte et sted."
+    desc_en: "Satellite imagery, 3D and historical imagery to confirm a location."
+    tags: ["kort", "satellit", "3d", "geolokation"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "SunCalc"
+    url: "https://www.suncalc.org/"
+    category: images
+    type: web
+    desc: "Viser solens position for et sted og tidspunkt. Bruges til at datere billeder ud fra skygger."
+    desc_en: "Shows the sun's position for a place and time. Used to date images from shadows."
+    tags: ["sol", "skygger", "tidspunkt"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "Overpass Turbo"
+    url: "https://overpass-turbo.eu/"
+    category: images
+    type: web
+    desc: "Forespørgsler i OpenStreetMap, fx 'kirke nær en rundkørsel', til at finde et sted."
+    desc_en: "Queries OpenStreetMap, e.g. 'church near a roundabout', to find a place."
+    tags: ["openstreetmap", "kort", "forespørgsel"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "Have I Been Pwned"
+    url: "https://haveibeenpwned.com/"
+    category: breaches
+    type: web
+    desc: "Viser hvilke kendte datalæk en email optræder i."
+    desc_en: "Shows which known data breaches an email appears in."
+    tags: ["email", "læk"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "DeHashed"
+    url: "https://dehashed.com/"
+    category: breaches
+    type: web
+    desc: "Søgning i lækkede databaser på email, brugernavn, navn, IP m.m."
+    desc_en: "Search across leaked databases by email, username, name, IP and more."
+    tags: ["læk", "kodeord", "brugernavn"]
+    cost: paid
+    account: true
+    opsec: passive
+  - name: "Intelligence X"
+    url: "https://intelx.io/"
+    category: breaches
+    type: web
+    desc: "Søgemaskine over læk, pastes, dark web og historiske data."
+    desc_en: "Search engine for leaks, pastes, dark web and historical data."
+    tags: ["læk", "dark web", "arkiv"]
+    cost: freemium
+    account: true
+    opsec: passive
+  - name: "Wayback Machine"
+    url: "https://web.archive.org/"
+    category: archives
+    type: web
+    desc: "Tidligere versioner af hjemmesider tilbage til 1996."
+    desc_en: "Past versions of websites going back to 1996."
+    tags: ["arkiv", "historik", "website"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "archive.today"
+    url: "https://archive.ph/"
+    category: archives
+    type: web
+    desc: "Arkiv af sidesnapshots. Kan også gemme en side nu."
+    desc_en: "Archive of page snapshots. Can also save a page now."
+    tags: ["arkiv", "snapshot"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "OSINT Framework"
+    url: "https://osintframework.com/"
+    category: frameworks
+    type: web
+    desc: "Klassisk træstruktur over OSINT-værktøjer, ordnet efter emne."
+    desc_en: "Classic tree of OSINT tools, organised by topic."
+    tags: ["oversigt", "træ"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "Bellingcat Toolkit"
+    url: "https://bellingcat.gitbook.io/toolkit"
+    category: frameworks
+    type: web
+    desc: "Bellingcats vedligeholdte værktøjsliste med beskrivelser og eksempler."
+    desc_en: "Bellingcat's maintained tool list with descriptions and examples."
+    tags: ["bellingcat", "guide"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "awesome-osint"
+    url: "https://github.com/jivoi/awesome-osint"
+    category: frameworks
+    type: repo
+    desc: "Stor, kurateret liste over OSINT-værktøjer og ressourcer på GitHub."
+    desc_en: "Large curated list of OSINT tools and resources on GitHub."
+    tags: ["liste", "awesome"]
+    cost: free
+    account: false
+    opsec: passive
+  - name: "SpiderFoot"
+    url: "https://github.com/smicallef/spiderfoot"
+    category: frameworks
+    type: cli
+    desc: "Automatiserer OSINT mod et mål med 200+ moduler. Nogle moduler scanner målet direkte."
+    desc_en: "Automates OSINT against a target with 200+ modules. Some modules scan the target directly."
+    tags: ["automatisering", "scanning", "webui"]
+    cost: free
+    account: false
+    opsec: active
