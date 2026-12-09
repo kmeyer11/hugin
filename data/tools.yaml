@@ -22,49 +22,34 @@
 # Brug mellemrum til indrykning, ikke tabulator.
 
 categories:
+  # Grouped by what you start from. Ids are kept from the old list where they
+  # fit, so existing Safari subfolders named by id keep working. Keywords are
+  # broad on purpose: every tool in a category matches them, so narrow words
+  # (wayback, breach, instagram) go in the tools' own tags.
   - id: username
-    da: Brugernavne
-    en: Usernames
-    keywords: [brugernavn, username, alias, handle, konto]
+    da: Brugernavn
+    en: Username
+    keywords: [brugernavn, username, alias, handle, konto, profil, profile]
   - id: email
-    da: Email
-    en: Email
+    da: Email & telefon
+    en: Email & phone
     keywords: [mail, e-mail, emailadresse]
-  - id: phone
-    da: Telefon
-    en: Phone
-    keywords: [telefonnummer, nummer, mobil, sms, phone number]
-  - id: social
-    da: Sociale medier
-    en: Social media
-    keywords: [some, instagram, facebook, twitter, tiktok, linkedin, reddit, telegram]
   - id: people
-    da: Personer
-    en: People
+    da: Navn
+    en: Name
     keywords: [person, navn, name, adresse, address]
-  - id: companies
-    da: Virksomheder
-    en: Companies
-    keywords: [firma, virksomhed, company, cvr, selskab, ejer]
-  - id: domain
-    da: Domæne & netværk
-    en: Domain & network
-    keywords: [domæne, dns, whois, subdomæne, certifikat, website, ip, netværk, network, port, asn]
   - id: images
-    da: Billeder & geolokation
-    en: Images & geolocation
+    da: Billede
+    en: Image
     keywords: [billede, foto, image, reverse image, exif, video, geolokation, geolocation, kort, map, satellit, satellite, street view, gps]
-  - id: breaches
-    da: Breaches & leaks
-    en: Breaches & leaks
-    keywords: [læk, leak, breach, password, kodeord, dump]
-  - id: archives
-    da: Arkiver
-    en: Archives
-    keywords: [arkiv, archive, wayback, cache, historik, history]
+  - id: domain
+    da: Domæne
+    en: Domain
+    keywords: [domæne, dns, whois, subdomæne, certifikat, website, hjemmeside, ip, netværk, network, port, asn]
+  # Other directories of tools. Shown on the front page, not in the top bar.
   - id: frameworks
-    da: Frameworks & samlinger
-    en: Frameworks & collections
+    da: Andre vejvisere
+    en: Other directories
     keywords: [framework, samling, collection, liste, awesome, toolkit]
 
 tools:
@@ -141,51 +126,51 @@ tools:
     opsec: passive
   - name: "PhoneInfoga"
     url: "https://github.com/sundowndev/phoneinfoga"
-    category: phone
+    category: email
     type: cli
     desc: "Samler oplysninger om et telefonnummer: land, operatør og spor i søgemaskiner."
     desc_en: "Gathers information on a phone number: country, carrier and search-engine footprints."
-    tags: ["telefonnummer", "operatør"]
+    tags: ["telefonnummer", "operatør", "telefon", "phone", "nummer", "mobil", "sms", "phone number"]
     cost: free
     account: false
     opsec: passive
   - name: "Truecaller"
     url: "https://www.truecaller.com/"
-    category: phone
+    category: email
     type: web
     desc: "Viser hvilket navn et telefonnummer er registreret under i Truecallers database."
     desc_en: "Shows the name a phone number is registered under in Truecaller's database."
-    tags: ["nummeropslag", "navn"]
+    tags: ["nummeropslag", "navn", "telefon", "phone", "telefonnummer", "nummer", "mobil", "sms", "phone number"]
     cost: freemium
     account: true
     opsec: passive
   - name: "Krak"
     url: "https://www.krak.dk/"
-    category: phone
+    category: people
     type: web
     desc: "Dansk opslag af personer, adresser og telefonnumre, også omvendt nummeropslag."
     desc_en: "Danish lookup of people, addresses and phone numbers, including reverse number search."
-    tags: ["danmark", "nummeropslag", "adresse", "person"]
+    tags: ["danmark", "nummeropslag", "adresse", "person", "telefon", "phone", "telefonnummer", "nummer", "mobil", "sms", "phone number"]
     cost: free
     account: false
     opsec: passive
   - name: "Social Searcher"
     url: "https://www.social-searcher.com/"
-    category: social
+    category: username
     type: web
     desc: "Søger efter omtaler og opslag på tværs af sociale medier."
     desc_en: "Searches for mentions and posts across social media."
-    tags: ["søgning", "omtale"]
+    tags: ["søgning", "omtale", "sociale medier", "social media", "some", "instagram", "facebook", "twitter", "tiktok", "linkedin", "reddit", "telegram"]
     cost: freemium
     account: false
     opsec: passive
   - name: "Instaloader"
     url: "https://github.com/instaloader/instaloader"
-    category: social
+    category: username
     type: cli
     desc: "Henter profiler, opslag, stories og metadata fra Instagram."
     desc_en: "Downloads profiles, posts, stories and metadata from Instagram."
-    tags: ["instagram", "download", "python"]
+    tags: ["instagram", "download", "python", "sociale medier", "social media", "some"]
     cost: free
     account: false
     opsec: semi
@@ -201,31 +186,31 @@ tools:
     opsec: passive
   - name: "CVR"
     url: "https://datacvr.virk.dk/"
-    category: companies
+    category: people
     type: web
     desc: "Det officielle danske virksomhedsregister: ejere, ledelse, adresser og historik."
     desc_en: "The official Danish company register: owners, management, addresses and history."
-    tags: ["danmark", "cvr", "ejere", "ledelse"]
+    tags: ["danmark", "cvr", "ejere", "ledelse", "virksomheder", "companies", "firma", "virksomhed", "company", "selskab", "ejer"]
     cost: free
     account: false
     opsec: passive
   - name: "Proff"
     url: "https://www.proff.dk/"
-    category: companies
+    category: people
     type: web
     desc: "Danske regnskabstal, nøglepersoner og roller på tværs af virksomheder."
     desc_en: "Danish company financials, key people and roles across companies."
-    tags: ["danmark", "regnskab", "roller"]
+    tags: ["danmark", "regnskab", "roller", "virksomheder", "companies", "firma", "virksomhed", "company", "cvr", "selskab", "ejer"]
     cost: freemium
     account: false
     opsec: passive
   - name: "OpenCorporates"
     url: "https://opencorporates.com/"
-    category: companies
+    category: people
     type: web
     desc: "Søgbar samling af virksomhedsregistre fra over 140 lande."
     desc_en: "Searchable collection of company registers from over 140 jurisdictions."
-    tags: ["international", "register"]
+    tags: ["international", "register", "virksomheder", "companies", "firma", "virksomhed", "company", "cvr", "selskab", "ejer"]
     cost: freemium
     account: false
     opsec: passive
@@ -371,51 +356,51 @@ tools:
     opsec: passive
   - name: "Have I Been Pwned"
     url: "https://haveibeenpwned.com/"
-    category: breaches
+    category: email
     type: web
     desc: "Viser hvilke kendte datalæk en email optræder i."
     desc_en: "Shows which known data breaches an email appears in."
-    tags: ["email", "læk"]
+    tags: ["email", "læk", "breaches", "leaks", "leak", "breach", "password", "kodeord", "dump"]
     cost: free
     account: false
     opsec: passive
   - name: "DeHashed"
     url: "https://dehashed.com/"
-    category: breaches
+    category: email
     type: web
     desc: "Søgning i lækkede databaser på email, brugernavn, navn, IP m.m."
     desc_en: "Search across leaked databases by email, username, name, IP and more."
-    tags: ["læk", "kodeord", "brugernavn"]
+    tags: ["læk", "kodeord", "brugernavn", "breaches", "leaks", "leak", "breach", "password", "dump"]
     cost: paid
     account: true
     opsec: passive
   - name: "Intelligence X"
     url: "https://intelx.io/"
-    category: breaches
+    category: email
     type: web
     desc: "Søgemaskine over læk, pastes, dark web og historiske data."
     desc_en: "Search engine for leaks, pastes, dark web and historical data."
-    tags: ["læk", "dark web", "arkiv"]
+    tags: ["læk", "dark web", "arkiv", "breaches", "leaks", "leak", "breach", "password", "kodeord", "dump"]
     cost: freemium
     account: true
     opsec: passive
   - name: "Wayback Machine"
     url: "https://web.archive.org/"
-    category: archives
+    category: domain
     type: web
     desc: "Tidligere versioner af hjemmesider tilbage til 1996."
     desc_en: "Past versions of websites going back to 1996."
-    tags: ["arkiv", "historik", "website"]
+    tags: ["arkiv", "historik", "website", "arkiver", "archives", "archive", "wayback", "cache", "history"]
     cost: free
     account: false
     opsec: passive
   - name: "archive.today"
     url: "https://archive.ph/"
-    category: archives
+    category: domain
     type: web
     desc: "Arkiv af sidesnapshots. Kan også gemme en side nu."
     desc_en: "Archive of page snapshots. Can also save a page now."
-    tags: ["arkiv", "snapshot"]
+    tags: ["arkiv", "snapshot", "arkiver", "archives", "archive", "wayback", "cache", "historik", "history"]
     cost: free
     account: false
     opsec: passive
@@ -451,11 +436,11 @@ tools:
     opsec: passive
   - name: "SpiderFoot"
     url: "https://github.com/smicallef/spiderfoot"
-    category: frameworks
+    category: domain
     type: cli
     desc: "Automatiserer OSINT mod et mål med 200+ moduler. Nogle moduler scanner målet direkte."
     desc_en: "Automates OSINT against a target with 200+ modules. Some modules scan the target directly."
-    tags: ["automatisering", "scanning", "webui"]
+    tags: ["automatisering", "scanning", "webui", "framework"]
     cost: free
     account: false
     opsec: active
