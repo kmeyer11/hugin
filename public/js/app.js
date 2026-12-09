@@ -4,7 +4,6 @@ import { STRINGS } from './i18n.js';
 
 const DATA_URL = 'data/tools.yaml';
 const UNSORTED = 'usorteret';
-const COLLECTIONS = 'frameworks';
 const TYPES = ['web', 'repo', 'cli', 'extension', 'dataset'];
 const COSTS = ['free', 'freemium', 'paid'];
 const OPSEC = ['passive', 'semi', 'active'];
@@ -295,10 +294,9 @@ function toolList(list) {
 // The app is one page. The search box never moves; a search, a category or
 // favorites show their tools below it, and only that list scrolls.
 
-// Categories in the top bar, in data order. Directories of other tools are
-// listed on the front page instead.
+// Categories in the top bar, in data order.
 function navCategories() {
-  const ids = state.categories.map((c) => c.id).filter((id) => id !== COLLECTIONS);
+  const ids = state.categories.map((c) => c.id);
   return countIn(UNSORTED) ? [...ids, UNSORTED] : ids;
 }
 
@@ -359,29 +357,6 @@ function hits() {
   };
 }
 
-function collections() {
-  const list = state.tools.filter((x) => x.category === COLLECTIONS);
-  if (!list.length) return null;
-  return h(
-    'section',
-    { class: 'collections' },
-    h('h2', { class: 'section-label' }, catName(COLLECTIONS)),
-    h(
-      'ul',
-      { class: 'fav-grid', role: 'list' },
-      list.map((tool) =>
-        h(
-          'li',
-          { class: 'fav-card' },
-          h('a', { href: tool.url, target: '_blank', rel: 'noopener noreferrer' }, tool.name),
-          h('span', { class: 'tool-url' }, host(tool.url)),
-          favButton(tool),
-        ),
-      ),
-    ),
-  );
-}
-
 function view() {
   state.visible = [];
   const found = hits();
@@ -404,7 +379,7 @@ function view() {
     h(
       'div',
       { class: `scroller${found ? ' with-hits' : ''}` },
-      found ? found.list : [!state.tools.length && h('p', { class: 'empty-state' }, t('emptyData')), collections()],
+      found ? found.list : !state.tools.length && h('p', { class: 'empty-state' }, t('emptyData')),
     ),
   ];
 }

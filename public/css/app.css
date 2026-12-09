@@ -120,17 +120,9 @@ main:focus-visible { outline: none; }
 .suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 13px; color: var(--dim); align-items: center; }
 .pill { background: transparent; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; color: var(--text-2); font-size: 13px; }
 .pill:hover { border-color: var(--accent); color: var(--accent); }
-.section-label { margin: 0 0 14px; font: 500 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .empty-state { color: var(--muted); text-align: center; max-width: 560px; margin: 0 auto; }
-.collections { padding-top: 28px; }
 
 ul[role="list"] { list-style: none; margin: 0; padding: 0; }
-.fav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 12px; }
-.fav-card { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px 44px 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
-.fav-card a { font-weight: 600; }
-.fav-card a::after { content: ""; position: absolute; inset: 0; }
-.fav-card .tool-url { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fav-card .fav { position: absolute; top: 6px; right: 4px; }
 
 /* ---------- hits ---------- */
 /* 1032px of content plus padding, to line up with the list below */

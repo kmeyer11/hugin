@@ -46,11 +46,6 @@ categories:
     da: Domæne
     en: Domain
     keywords: [domæne, dns, whois, subdomæne, certifikat, website, hjemmeside, ip, netværk, network, port, asn]
-  # Other directories of tools. Shown on the front page, not in the top bar.
-  - id: frameworks
-    da: Andre vejvisere
-    en: Other directories
-    keywords: [framework, samling, collection, liste, awesome, toolkit]
 
 tools:
   - name: "Behind the Email"
@@ -401,36 +396,6 @@ tools:
     desc: "Arkiv af sidesnapshots. Kan også gemme en side nu."
     desc_en: "Archive of page snapshots. Can also save a page now."
     tags: ["arkiv", "snapshot", "arkiver", "archives", "archive", "wayback", "cache", "historik", "history"]
-    cost: free
-    account: false
-    opsec: passive
-  - name: "OSINT Framework"
-    url: "https://osintframework.com/"
-    category: frameworks
-    type: web
-    desc: "Klassisk træstruktur over OSINT-værktøjer, ordnet efter emne."
-    desc_en: "Classic tree of OSINT tools, organised by topic."
-    tags: ["oversigt", "træ"]
-    cost: free
-    account: false
-    opsec: passive
-  - name: "Bellingcat Toolkit"
-    url: "https://bellingcat.gitbook.io/toolkit"
-    category: frameworks
-    type: web
-    desc: "Bellingcats vedligeholdte værktøjsliste med beskrivelser og eksempler."
-    desc_en: "Bellingcat's maintained tool list with descriptions and examples."
-    tags: ["bellingcat", "guide"]
-    cost: free
-    account: false
-    opsec: passive
-  - name: "awesome-osint"
-    url: "https://github.com/jivoi/awesome-osint"
-    category: frameworks
-    type: repo
-    desc: "Stor, kurateret liste over OSINT-værktøjer og ressourcer på GitHub."
-    desc_en: "Large curated list of OSINT tools and resources on GitHub."
-    tags: ["liste", "awesome"]
     cost: free
     account: false
     opsec: passive
