@@ -42,7 +42,7 @@ make down
 - Import from another browser: `python3 scripts/import_bookmarks.py --html bookmarks.html`.
 - `http://localhost:8080/?q=<query>` opens straight on search results.
 
-Keyboard: `/` search, arrow keys select, `Enter` open, `f` favorite, `Esc` clear.
+Keyboard: `/` search, arrow keys select, `Enter` open, `f` favorite, `Esc` new search (clears the box, category and favorites).
 
 Favorites and language are stored in the browser's localStorage.
 

@@ -4,6 +4,7 @@ import { STRINGS } from './i18n.js';
 
 const DATA_URL = 'data/tools.yaml';
 const UNSORTED = 'usorteret';
+const COLLECTIONS = 'frameworks';
 const TYPES = ['web', 'repo', 'cli', 'extension', 'dataset'];
 const COSTS = ['free', 'freemium', 'paid'];
 const OPSEC = ['passive', 'semi', 'active'];
@@ -37,6 +38,7 @@ const state = {
   selected: 0,
   keyboard: false, // show the selection only once arrows are used, except in search
   visible: [],
+  hitsShown: false,
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -217,21 +219,20 @@ function favButton(tool) {
   );
 }
 
-function toolItem(tool, i, layout) {
+function toolItem(tool, i) {
   const selected = i === state.selected && (state.keyboard || state.query.trim() !== '');
   const desc = descOf(tool);
   return h(
     'li',
-    { class: `tool ${layout}${selected ? ' selected' : ''}`, 'data-index': i },
+    { class: `tool card${selected ? ' selected' : ''}`, 'data-index': i },
     h(
       'div',
       { class: 'tool-head' },
       h('a', { class: 'tool-link', href: tool.url, target: '_blank', rel: 'noopener noreferrer' }, tool.name),
-      layout === 'row' && badges(tool),
       favButton(tool),
     ),
     desc ? h('p', { class: 'tool-desc' }, desc) : h('p', { class: 'tool-desc empty' }, t('noDesc')),
-    layout === 'card' && badges(tool),
+    badges(tool),
     h('span', { class: 'tool-url' }, host(tool.url), state.query && tool.category ? ` · ${catName(tool.category)}` : ''),
   );
 }
@@ -284,165 +285,148 @@ function filterBar() {
   );
 }
 
-function toolList(list, layout) {
+function toolList(list) {
   state.visible = list;
   if (state.selected >= list.length) state.selected = Math.max(0, list.length - 1);
   if (!list.length) return h('p', { class: 'empty-state' }, t('noResults'));
-  return h('ul', { class: `tools ${layout}s`, role: 'list' }, list.map((tool, i) => toolItem(tool, i, layout)));
+  return h('ul', { class: 'tools cards', role: 'list' }, list.map((tool, i) => toolItem(tool, i)));
 }
 
-function viewHome() {
-  const favs = state.tools.filter((x) => state.favs.has(x.url));
-  const unsorted = countIn(UNSORTED);
-  const cats = [...state.categories.map((c) => c.id), ...(unsorted ? [UNSORTED] : [])];
-  state.visible = [];
-  return [
-    h(
-      'section',
-      { class: 'hero' },
-      h('div', { class: 'kicker' }, `${t('kicker')} · ${nTools(state.tools.length)} · ${state.categories.length} ${t('categories').toLowerCase()}`),
-      h('h1', {}, t('headline')),
-      h('div', { id: 'search-slot-hero', class: 'hero-search' }),
-      h(
-        'div',
-        { class: 'suggestions' },
-        h('span', {}, t('try')),
-        SUGGESTIONS[state.lang].map((s) =>
-          h('button', { type: 'button', class: 'pill', onclick: () => setQuery(s) }, s),
-        ),
-      ),
-    ),
-    !state.tools.length && h('p', { class: 'empty-state' }, t('emptyData')),
-    favs.length > 0 &&
-      h(
-        'section',
-        {},
-        h('h2', { class: 'section-label' }, t('favorites')),
-        h(
-          'ul',
-          { class: 'fav-grid', role: 'list' },
-          favs.map((tool) =>
-            h(
-              'li',
-              { class: 'fav-card' },
-              h('a', { href: tool.url, target: '_blank', rel: 'noopener noreferrer' }, tool.name),
-              h('span', { class: 'tool-url' }, host(tool.url)),
-              favButton(tool),
-            ),
-          ),
-        ),
-      ),
-    h(
-      'section',
-      {},
-      h('h2', { class: 'section-label' }, t('categories')),
-      h(
-        'ul',
-        { class: 'cat-grid', role: 'list' },
-        cats.map((id) => {
-          const n = countIn(id);
-          return h(
-            'li',
-            {},
-            h('a', { href: `#/k/${encodeURIComponent(id)}`, class: n ? '' : 'zero' }, h('span', {}, catName(id)), h('span', { class: 'count' }, n)),
-          );
-        }),
-      ),
-    ),
-  ];
+// The app is one page. The search box never moves; a search, a category or
+// favorites show their tools below it, and only that list scrolls.
+
+// Categories in the top bar, in data order. Directories of other tools are
+// listed on the front page instead.
+function navCategories() {
+  const ids = state.categories.map((c) => c.id).filter((id) => id !== COLLECTIONS);
+  return countIn(UNSORTED) ? [...ids, UNSORTED] : ids;
 }
 
-function sidebar(activeId) {
-  const unsorted = countIn(UNSORTED);
-  const items = [...state.categories.map((c) => c.id), ...(unsorted ? [UNSORTED] : [])];
-  const link = (href, label, n, active) =>
-    h('li', {}, h('a', { href, class: active ? 'active' : '', 'aria-current': active ? 'page' : null }, h('span', {}, label), h('span', { class: 'count' }, n)));
-  return h(
-    'nav',
-    { class: 'sidebar', 'aria-label': t('categories') },
-    h(
-      'ul',
-      { role: 'list' },
-      link('#/favoritter', `★ ${t('favorites')}`, state.favs.size, activeId === 'favorites'),
-      h('li', { class: 'sep', 'aria-hidden': 'true' }),
-      items.map((id) => link(`#/k/${encodeURIComponent(id)}`, catName(id), countIn(id), id === activeId)),
-    ),
+function topNav() {
+  const r = route();
+  const browsing = state.query.trim() === '';
+  $('#topcats').replaceChildren(
+    ...navCategories().map((id) => {
+      const active = browsing && r.view === 'category' && r.id === id;
+      return h('a', { href: `#/k/${encodeURIComponent(id)}`, class: active ? 'active' : null, 'aria-current': active ? 'page' : null }, catName(id));
+    }),
   );
+  const fav = document.querySelector('.favlink');
+  const favActive = browsing && r.view === 'favorites';
+  fav.classList.toggle('active', favActive);
+  if (favActive) fav.setAttribute('aria-current', 'page');
+  else fav.removeAttribute('aria-current');
 }
 
-function viewList(r) {
-  let title;
-  let list;
-  if (r.view === 'favorites') {
-    title = t('favorites');
-    list = state.tools.filter((x) => state.favs.has(x.url));
-  } else {
-    title = catName(r.id);
-    list = state.tools.filter((x) => x.category === r.id);
-  }
-  const filtered = applyFilters(list);
-  return [
-    h(
-      'div',
-      { class: 'with-sidebar' },
-      sidebar(r.view === 'favorites' ? 'favorites' : r.id),
-      h(
-        'div',
-        { class: 'content' },
-        h('div', { class: 'crumbs' }, h('a', { href: '#/' }, t('categories').toLowerCase()), ' / ', h('span', {}, title.toLowerCase())),
-        h('h1', {}, title),
-        h('p', { class: 'muted' }, `${filtered.length} / ${nTools(list.length)}`),
-        filterBar(),
-        toolList(filtered, 'card'),
-      ),
-    ),
-  ];
-}
-
-function viewSearch() {
-  const scored = state.tools
+function searchResults() {
+  return state.tools
     .map((tool) => ({ tool, score: scoreTool(tool.index, state.query) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || a.tool.name.localeCompare(b.tool.name, 'da'))
     .map((x) => x.tool);
-  const filtered = applyFilters(scored);
+}
+
+// Returns the fixed head (title, count, filters) and the scrolling list, or
+// null when there is nothing to show.
+function hits() {
+  const r = route();
+  const query = state.query.trim();
+  let title;
+  let all;
+  if (query) {
+    title = `${t('search')}: "${query}"`;
+    all = searchResults();
+  } else if (r.view === 'favorites') {
+    title = t('favorites');
+    all = state.tools.filter((x) => state.favs.has(x.url));
+  } else if (r.view === 'category') {
+    title = catName(r.id);
+    all = state.tools.filter((x) => x.category === r.id);
+  } else {
+    return null;
+  }
+  const filtered = applyFilters(all);
+  // Fade in only when the hits first appear, not on every keystroke.
+  const fresh = state.hitsShown ? '' : ' fresh';
+  return {
+    head: h(
+      'div',
+      { class: `hits-head${fresh}` },
+      h('div', { class: 'hits-title' }, h('h2', {}, title), h('span', { class: 'count', 'aria-live': query ? 'polite' : null }, `${filtered.length} / ${nTools(all.length)}`)),
+      filterBar(),
+    ),
+    list: h('div', { class: `hits${fresh}` }, toolList(filtered)),
+  };
+}
+
+function collections() {
+  const list = state.tools.filter((x) => x.category === COLLECTIONS);
+  if (!list.length) return null;
+  return h(
+    'section',
+    { class: 'collections' },
+    h('h2', { class: 'section-label' }, catName(COLLECTIONS)),
+    h(
+      'ul',
+      { class: 'fav-grid', role: 'list' },
+      list.map((tool) =>
+        h(
+          'li',
+          { class: 'fav-card' },
+          h('a', { href: tool.url, target: '_blank', rel: 'noopener noreferrer' }, tool.name),
+          h('span', { class: 'tool-url' }, host(tool.url)),
+          favButton(tool),
+        ),
+      ),
+    ),
+  );
+}
+
+function view() {
+  state.visible = [];
+  const found = hits();
+  state.hitsShown = Boolean(found);
   return [
     h(
+      'section',
+      { class: 'hero' },
+      h('div', { class: 'kicker' }, `${t('kicker')} · ${nTools(state.tools.length)} · ${navCategories().length} ${t('categories').toLowerCase()}`),
+      h('div', { id: 'search-slot', class: 'hero-search' }),
+      !found &&
+        h(
+          'div',
+          { class: 'suggestions' },
+          h('span', {}, t('try')),
+          SUGGESTIONS[state.lang].map((s) => h('button', { type: 'button', class: 'pill', onclick: () => setQuery(s) }, s)),
+        ),
+    ),
+    found && found.head,
+    h(
       'div',
-      { class: 'results' },
-      filterBar(),
-      h('p', { class: 'result-count', 'aria-live': 'polite' }, `${filtered.length} ${t('resultsFor')} `, h('mark', {}, `"${state.query}"`)),
-      toolList(filtered, 'row'),
+      { class: `scroller${found ? ' with-hits' : ''}` },
+      found ? found.list : [!state.tools.length && h('p', { class: 'empty-state' }, t('emptyData')), collections()],
     ),
   ];
 }
 
-function placeSearch(home) {
-  const search = $('#search');
-  const slot = home ? $('#search-slot-hero') : $('#search-slot-top');
-  if (slot && search.parentElement !== slot) slot.append(search);
-  search.classList.toggle('big', home);
-  document.body.classList.toggle('is-home', home);
-}
+const scroller = () => $('.scroller');
 
 function render({ keepFocus = false } = {}) {
   const input = $('#q');
   const hadFocus = document.activeElement === input;
   const caret = input.selectionStart;
-  const r = route();
-  const searching = state.query.trim() !== '';
-  const home = r.view === 'home' && !searching;
+  const scrolled = scroller()?.scrollTop ?? 0;
 
   // Park the search box outside <main> so replacing the view does not destroy it.
   document.body.append($('#search'));
   $('#search').hidden = true;
-
-  const main = $('#main');
-  main.replaceChildren(...[searching ? viewSearch() : r.view === 'home' ? viewHome() : viewList(r)].flat().filter(Boolean));
-  main.className = home ? 'home' : '';
-
+  $('#main').replaceChildren(...view().filter(Boolean));
+  $('#search-slot').append($('#search'));
   $('#search').hidden = false;
-  placeSearch(home);
+  topNav();
+
+  // Toggling a filter or a favorite keeps the list where it was.
+  if (keepFocus) scroller().scrollTop = scrolled;
   if (hadFocus) {
     input.focus();
     if (caret !== null) input.setSelectionRange(caret, caret);
@@ -456,6 +440,21 @@ function render({ keepFocus = false } = {}) {
 function scrollSelectedIntoView() {
   const el = document.querySelector('.tool.selected');
   if (el && document.activeElement === $('#q')) el.scrollIntoView({ block: 'nearest' });
+}
+
+// There are two pages: home, and the list page (a category, favorites or
+// search results). A search always covers every tool, so typing drops the
+// category from the URL; leaving the search goes back home.
+const HOME_URL = location.pathname;
+
+function goHome() {
+  state.query = '';
+  state.selected = 0;
+  state.keyboard = false;
+  $('#q').value = '';
+  if (route().view !== 'home') history.pushState(null, '', `${HOME_URL}#/`);
+  render();
+  scroller().scrollTop = 0;
 }
 
 function setQuery(q) {
@@ -472,6 +471,7 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => (el.placeholder = t(el.dataset.i18nPlaceholder)));
   document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
   document.querySelector('.brand').setAttribute('aria-label', `Hugin – ${t('home')}`);
+  document.querySelectorAll('[data-i18n-label]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nLabel)));
 }
 
 // ---------- events ----------
@@ -502,9 +502,11 @@ function onKey(e) {
     input.select();
     return;
   }
+  // Esc always starts a new search: clear everything and put the caret in the box.
   if (e.key === 'Escape') {
-    if (state.query) setQuery('');
-    else input.blur();
+    e.preventDefault();
+    goHome();
+    input.focus();
     return;
   }
   if (typing && document.activeElement !== input) return;
@@ -536,9 +538,15 @@ function init() {
   input.addEventListener('input', () => {
     state.query = input.value;
     state.selected = 0;
+    if (state.query.trim() && route().view !== 'home') history.replaceState(null, '', `${HOME_URL}#/`);
     render();
   });
   document.addEventListener('keydown', onKey);
+  // Clicking the logo while searching keeps the same hash, so no hashchange fires.
+  document.querySelector('.brand').addEventListener('click', (e) => {
+    e.preventDefault();
+    goHome();
+  });
   window.addEventListener('hashchange', () => {
     state.selected = 0;
     state.keyboard = false;
@@ -548,7 +556,7 @@ function init() {
     }
     render();
     $('#main').focus({ preventScroll: true });
-    window.scrollTo(0, 0);
+    scroller().scrollTop = 0;
   });
   document.querySelectorAll('[data-lang]').forEach((b) =>
     b.addEventListener('click', () => {
