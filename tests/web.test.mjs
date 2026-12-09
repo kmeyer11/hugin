@@ -6,7 +6,7 @@ import { indexTool, scoreTool } from '../public/js/search.js';
 
 test('parses the real data file', () => {
   const data = parseYaml(readFileSync(new URL('../data/tools.yaml', import.meta.url), 'utf8'));
-  assert.ok(data.categories.length >= 16);
+  assert.ok(data.categories.length >= 11);
   assert.ok(Array.isArray(data.tools));
   for (const c of data.categories) assert.ok(c.id && c.da && c.en, JSON.stringify(c));
 });

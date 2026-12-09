@@ -4,7 +4,8 @@
 #
 #   name:     Værktøjets navn (oversættes ikke)
 #   url:      Link
-#   category: id fra listen "categories" nedenfor (tom = Usorteret)
+#   category: id fra listen "categories" nedenfor (tom = Usorteret).
+#             Safari-undermapper i "hugin" med kategoriens navn sætter den selv.
 #   type:     web | repo | cli | extension | dataset
 #   desc:     Kort beskrivelse på dansk
 #   desc_en:  Kort beskrivelse på engelsk (valgfri; ellers vises desc)
@@ -33,22 +34,10 @@ categories:
     da: Telefon
     en: Phone
     keywords: [telefonnummer, nummer, mobil, sms, phone number]
-  - id: domain
-    da: Domæne & DNS
-    en: Domain & DNS
-    keywords: [domæne, dns, whois, subdomæne, certifikat, website]
-  - id: ip
-    da: IP & netværk
-    en: IP & network
-    keywords: [ip, netværk, network, port, asn, scanning]
   - id: social
     da: Sociale medier
     en: Social media
     keywords: [some, instagram, facebook, twitter, tiktok, linkedin, reddit, telegram]
-  - id: images
-    da: Billeder & geolokation
-    en: Images & geolocation
-    keywords: [billede, foto, image, reverse image, exif, geolokation, geolocation, video]
   - id: people
     da: Personer
     en: People
@@ -57,10 +46,14 @@ categories:
     da: Virksomheder
     en: Companies
     keywords: [firma, virksomhed, company, cvr, selskab, ejer]
-  - id: crypto
-    da: Krypto
-    en: Crypto
-    keywords: [bitcoin, ethereum, wallet, blockchain]
+  - id: domain
+    da: Domæne & netværk
+    en: Domain & network
+    keywords: [domæne, dns, whois, subdomæne, certifikat, website, ip, netværk, network, port, asn]
+  - id: images
+    da: Billeder & geolokation
+    en: Images & geolocation
+    keywords: [billede, foto, image, reverse image, exif, video, geolokation, geolocation, kort, map, satellit, satellite, street view, gps]
   - id: breaches
     da: Breaches & leaks
     en: Breaches & leaks
@@ -69,18 +62,6 @@ categories:
     da: Arkiver
     en: Archives
     keywords: [arkiv, archive, wayback, cache, historik, history]
-  - id: maps
-    da: Kort & satellit
-    en: Maps & satellite
-    keywords: [kort, map, satellit, satellite, gps, street view]
-  - id: transport
-    da: Transport
-    en: Transport
-    keywords: [fly, flight, skib, ship, bil, car, nummerplade, ais, adsb, tog]
-  - id: darkweb
-    da: Dark web
-    en: Dark web
-    keywords: [tor, onion, darknet]
   - id: frameworks
     da: Frameworks & samlinger
     en: Frameworks & collections
@@ -89,7 +70,7 @@ categories:
 tools:
   - name: "Behind the Email"
     url: "https://behindtheemail.com/"
-    category:
+    category: email
     type: web
     desc: ""
     desc_en: "Email OSINT & Reverse Email Lookup"
