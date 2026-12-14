@@ -89,6 +89,17 @@ tools:
     cost: free
     account: false
     opsec: semi
+  - name: "UserSearch"
+    url: "https://usersearch.com/"
+    category: username
+    type: web
+    desc: "Professionel platform til undersøgelse af brugernavne, email og telefon via offentlige data og premiumdata. Nogle brugernavnssøgninger er gratis uden login; fuld adgang kræver en godkendt konto (18+), og premiumdata koster."
+    desc_en: "Professional username, email and phone research across public and premium data in one platform. Some username searches are free without login; full access requires an approved professional account (18+), and premium data is paid."
+    tags: ["brugernavn", "username", "email", "telefon", "phone"]
+    cost: freemium
+    account: true
+    opsec:
+    review: true
   - name: "Epieos"
     url: "https://epieos.com/"
     category: email
